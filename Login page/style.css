@@ -1,0 +1,499 @@
+/* ==========================================================================
+   Design Tokens
+   ========================================================================== */
+:root {
+  /* Color Palette — Warm Mineral Light Theme */
+  --bg-canvas: hsl(40, 22%, 95.5%);
+  --bg-glow-warm: hsla(34, 55%, 86%, 0.55);
+  --bg-glow-cool: hsla(176, 30%, 84%, 0.45);
+  --surface-card: hsl(0, 0%, 100%);
+  --surface-input: hsl(216, 22%, 98.5%);
+  --surface-input-hover: hsl(216, 20%, 97%);
+
+  --text-primary: hsl(218, 24%, 13%);
+  --text-secondary: hsl(218, 11%, 40%);
+  --text-muted: hsl(218, 9%, 52%);
+  --text-placeholder: hsl(218, 9%, 62%);
+
+  --border-subtle: hsl(218, 18%, 90%);
+  --border-input: hsl(218, 16%, 84%);
+  --border-input-hover: hsl(218, 14%, 72%);
+
+  --accent: hsl(176, 58%, 25%);
+  --accent-hover: hsl(176, 62%, 19%);
+  --accent-active: hsl(176, 65%, 16%);
+  --accent-soft: hsla(176, 58%, 25%, 0.14);
+  --accent-text: hsl(0, 0%, 100%);
+  --error: hsl(4, 68%, 48%);
+  --error-soft: hsla(4, 68%, 48%, 0.12);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Spacing & Shape */
+  --radius-card: 18px;
+  --radius-control: 10px;
+  --radius-checkbox: 5px;
+
+  /* Elevation */
+  --shadow-card:
+    0 1px 2px hsla(218, 24%, 13%, 0.04),
+    0 8px 24px -6px hsla(218, 24%, 13%, 0.06),
+    0 24px 48px -16px hsla(218, 24%, 13%, 0.07);
+  --shadow-button:
+    0 1px 2px hsla(176, 62%, 18%, 0.2),
+    0 6px 14px -4px hsla(176, 58%, 22%, 0.28);
+  --shadow-button-hover:
+    0 2px 4px hsla(176, 62%, 16%, 0.22),
+    0 12px 24px -6px hsla(176, 58%, 20%, 0.36);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 65% 55% at 88% 12%, var(--bg-glow-warm), transparent 70%),
+    radial-gradient(ellipse 60% 55% at 12% 88%, var(--bg-glow-cool), transparent 70%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   Centered Page Layout
+   ========================================================================== */
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+}
+
+/* ==========================================================================
+   Login Card
+   ========================================================================== */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 40px 36px 36px;
+  animation: card-enter 480ms var(--ease-out) both;
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header & Brand Mark */
+.card-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 18px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, hsl(176, 54%, 29%), hsl(176, 62%, 20%));
+  color: var(--accent-text);
+  display: grid;
+  place-items: center;
+  box-shadow:
+    inset 0 1px 0 hsla(0, 0%, 100%, 0.22),
+    0 6px 16px -6px hsla(176, 58%, 22%, 0.42);
+}
+
+.brand-mark svg {
+  width: 22px;
+  height: 22px;
+}
+
+.card-title {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.card-subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Form & Fields
+   ========================================================================== */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.005em;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  width: 17px;
+  height: 17px;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.field-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px 0 42px;
+  font-family: inherit;
+  font-size: 14.5px;
+  color: var(--text-primary);
+  background-color: var(--surface-input);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-control);
+  outline: none;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.field-input::placeholder {
+  color: var(--text-placeholder);
+}
+
+.field-input:hover {
+  background-color: var(--surface-input-hover);
+  border-color: var(--border-input-hover);
+}
+
+.field-input:focus {
+  background-color: var(--surface-card);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3.5px var(--accent-soft);
+}
+
+.input-wrapper:focus-within .input-icon {
+  color: var(--accent);
+}
+
+/* Gentle validation feedback after user interaction only */
+.field-input:user-invalid {
+  border-color: var(--error);
+}
+
+.field-input:user-invalid:focus {
+  box-shadow: 0 0 0 3.5px var(--error-soft);
+}
+
+/* ==========================================================================
+   Remember Me & Forgot Password Row
+   ========================================================================== */
+.form-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-top: -2px;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.checkbox-label:hover {
+  color: var(--text-primary);
+}
+
+.checkbox-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkbox-box {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  border-radius: var(--radius-checkbox);
+  background-color: var(--surface-input);
+  border: 1.5px solid var(--border-input-hover);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.checkbox-box::after {
+  content: "";
+  position: absolute;
+  left: 4.5px;
+  top: 1.5px;
+  width: 5px;
+  height: 9px;
+  border: solid var(--accent-text);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transform-origin: center;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.checkbox-label:hover .checkbox-box {
+  border-color: var(--accent);
+}
+
+.checkbox-input:checked + .checkbox-box {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.checkbox-input:checked + .checkbox-box::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.checkbox-input:focus-visible + .checkbox-box {
+  box-shadow: 0 0 0 3.5px var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* ==========================================================================
+   Links
+   ========================================================================== */
+.text-link {
+  position: relative;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  border-radius: 4px;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.text-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.text-link:hover {
+  color: var(--accent-hover);
+}
+
+.text-link:hover::after {
+  transform: scaleX(1);
+}
+
+.text-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Primary Login Button with Hover Effects
+   ========================================================================== */
+.login-button {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 48px;
+  margin-top: 6px;
+  padding: 0 20px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--accent-text);
+  background-color: var(--accent);
+  border: none;
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-button);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+/* Subtle diagonal sheen sweep on hover */
+.login-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    hsla(0, 0%, 100%, 0.16) 50%,
+    transparent 75%
+  );
+  transform: translateX(-110%);
+  transition: transform 560ms var(--ease-out);
+  pointer-events: none;
+}
+
+.button-arrow {
+  width: 17px;
+  height: 17px;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.login-button:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-button-hover);
+}
+
+.login-button:hover::before {
+  transform: translateX(110%);
+}
+
+.login-button:hover .button-arrow {
+  transform: translateX(4px);
+}
+
+.login-button:active {
+  background-color: var(--accent-active);
+  transform: translateY(0) scale(0.99);
+  box-shadow: var(--shadow-button);
+  transition-duration: 90ms;
+}
+
+.login-button:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px var(--surface-card),
+    0 0 0 5.5px var(--accent);
+}
+
+/* ==========================================================================
+   Footer Sign Up Link
+   ========================================================================== */
+.card-footer {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.card-footer p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 440px) {
+  .page {
+    padding: 20px 16px;
+  }
+
+  .login-card {
+    padding: 32px 24px 28px;
+    border-radius: 16px;
+  }
+
+  .card-title {
+    font-size: 22px;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Preference
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .login-card {
+    animation: none;
+  }
+
+  .field-input,
+  .input-icon,
+  .checkbox-box,
+  .checkbox-box::after,
+  .text-link,
+  .text-link::after,
+  .login-button,
+  .login-button::before,
+  .button-arrow {
+    transition-duration: 0.01ms !important;
+  }
+}
